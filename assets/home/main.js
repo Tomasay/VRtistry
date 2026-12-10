@@ -1,168 +1,122 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+// VRtistry home page: hero video controls, the phone clip, and the logo that draws itself in.
+(function () {
+  'use strict';
 
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Setup
-
-const scene = new THREE.Scene();
-//scene.background = new THREE.Color('rgb(36,43,51)');
-
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-
-const renderer = new THREE.WebGLRenderer({
-  canvas: document.querySelector('#bg'),
-  alpha: true
-});
-
-const controls = new OrbitControls( camera, renderer.domElement );
-
-const loader = new GLTFLoader();
-
-let mixer;
-
-let characterObjectsToOutline = [];
-let objectsToOutline = [];
-let composer = new EffectComposer( renderer );
-
-const renderPass = new RenderPass( scene, camera );
-composer.addPass( renderPass );
-
-let characterOutlinePass = new OutlinePass( new THREE.Vector2( window.innerWidth, window.innerHeight ), scene, camera );
-let outlinePass = new OutlinePass( new THREE.Vector2( window.innerWidth, window.innerHeight ), scene, camera );
-
-characterOutlinePass.visibleEdgeColor.set('rgb(0, 0, 0)');
-characterOutlinePass.hiddenEdgeColor.set('#000000');
-characterOutlinePass.edgeThickness = 2;
-
-outlinePass.visibleEdgeColor.set('#000000');
-outlinePass.edgeThickness = 2;
-
-characterOutlinePass.edgeGlow = 0; // Enable or increase glow (if needed)
-outlinePass.edgeGlow = 0; // Enable or increase glow (if needed)
-
-composer.addPass( characterOutlinePass );
-composer.addPass( outlinePass );
-
-let effectFXAA = new ShaderPass( FXAAShader );
-effectFXAA.uniforms[ 'resolution' ].value.set( 1 / window.innerWidth, 1 / window.innerHeight );
-composer.addPass( effectFXAA );
-
-loader.load( 'model.gltf', function ( gltf ) {
-
-    addOutlineObject(gltf.scene);
-	scene.add( gltf.scene );
-    
-    // Rotate the model 90 degrees on the Y-axis
-    gltf.scene.rotation.y = -65 * (Math.PI / 180);
-    
-    // Check if the model has animations
-  if (gltf.animations && gltf.animations.length > 0) {
-    mixer = new THREE.AnimationMixer(gltf.scene);
-    const action = mixer.clipAction(gltf.animations[0]);
-    action.play();
+  function whenVisible(el, options, onChange) {
+    if (!('IntersectionObserver' in window)) { onChange(true); return; }
+    new IntersectionObserver(function (entries) {
+      onChange(entries[entries.length - 1].isIntersecting);
+    }, options).observe(el);
   }
 
-}, undefined, function ( error ) {
+  // ── Hero video ────────────────────────────────────────
+  var hero = document.querySelector('.hero__video');
+  var videoToggle = document.querySelector('[data-video-toggle]');
+  var soundToggle = document.querySelector('[data-sound-toggle]');
 
-	console.error( error );
+  if (hero) {
+    var userPaused = reduceMotion;   // reduced motion: start on the poster, play is one tap away
+    var heroInView = true;
 
-} );
+    var syncHero = function () {
+      var shouldPlay = heroInView && !userPaused && !document.hidden;
+      if (shouldPlay) {
+        var p = hero.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        hero.pause();
+      }
+    };
 
-function addOutlineObject(object){
-  let firstMesh = null;
+    var showPaused = function () {
+      videoToggle.setAttribute('aria-pressed', String(userPaused));
+      videoToggle.setAttribute('aria-label', userPaused ? 'Play video' : 'Pause video');
+    };
 
-  // Traverse the object hierarchy to find the first mesh
-  object.traverse((child) => {
-    if (child.isMesh && !firstMesh) {
-      firstMesh = child; // Assign the first mesh and stop further assignment
-    }
-    else{
-      objectsToOutline.push(child);
-    }
+    videoToggle.addEventListener('click', function () {
+      userPaused = !userPaused;
+      showPaused();
+      syncHero();
+    });
+
+    soundToggle.addEventListener('click', function () {
+      hero.muted = !hero.muted;
+      if (!hero.muted && userPaused) { userPaused = false; showPaused(); }
+      syncHero();
+      soundToggle.setAttribute('aria-pressed', String(!hero.muted));
+      soundToggle.setAttribute('aria-label', hero.muted ? 'Turn sound on' : 'Turn sound off');
+    });
+
+    // Don't play (or make noise) for a hero nobody is looking at.
+    whenVisible(hero, { threshold: 0.15 }, function (visible) {
+      heroInView = visible;
+      syncHero();
+    });
+    document.addEventListener('visibilitychange', syncHero);
+
+    showPaused();
+    syncHero();
+  }
+
+  // ── Clips that play only while on screen ──────────────
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-autoplay]'), function (clip) {
+    if (reduceMotion) { clip.controls = true; return; }
+    whenVisible(clip, { threshold: 0.25 }, function (visible) {
+      if (visible) {
+        var p = clip.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        clip.pause();
+      }
+    });
   });
 
-  // If a mesh is found, add it to the outline objects array
-  if (firstMesh) {
-    characterObjectsToOutline.push(firstMesh);
-    characterOutlinePass.selectedObjects = characterObjectsToOutline;
+  // ── Logo: draws itself in once, then idles ────────────
+  // logo-sheet.webp is a 6-column grid of 640x389 cells: frames 0-24 are the draw-in,
+  // 24-28 the idle loop, both authored at 12 fps.
+  var canvas = document.querySelector('canvas.logo');
+  if (canvas) {
+    var ctx = canvas.getContext('2d');
+    var CELL_W = 640, CELL_H = 389, COLS = 6;
+    var LAST = 28, IDLE_FROM = 24, FRAME_MS = 1000 / 12;
+    var sheet = null, ready = false, visible = false;
+    var frame = 0, lastTime = 0, raf = 0;
+
+    var draw = function (i) {
+      ctx.clearRect(0, 0, CELL_W, CELL_H);
+      ctx.drawImage(sheet, (i % COLS) * CELL_W, Math.floor(i / COLS) * CELL_H, CELL_W, CELL_H, 0, 0, CELL_W, CELL_H);
+    };
+
+    var tick = function (now) {
+      raf = 0;
+      if (!visible) return;
+      if (now - lastTime >= FRAME_MS) {
+        lastTime = now;
+        draw(frame);
+        frame = frame < LAST ? frame + 1 : IDLE_FROM;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    var run = function () {
+      if (!ready || !visible) return;
+      if (reduceMotion) { draw(LAST); return; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    // Fetch the sheet shortly before the section arrives, not with the page.
+    whenVisible(canvas, { rootMargin: '800px 0px' }, function (near) {
+      if (!near || sheet) return;
+      sheet = new Image();
+      sheet.onload = function () { ready = true; run(); };
+      sheet.src = 'img/logo-sheet.webp';
+    });
+
+    whenVisible(canvas, { threshold: 0.6 }, function (v) {
+      visible = v;
+      run();
+    });
   }
-  outlinePass.selectedObjects = objectsToOutline;
-  
-}
-
-//const modelPosition = new THREE.Vector3(0, 0, 0); // Model's position
-
-camera.position.set(-1.36, 1.47, 1.1);
-camera.rotation.set(-0.36, -0.88, -0.28);
-
-const direction = new THREE.Vector3();
-camera.getWorldDirection(direction); // Get the camera's direction vector
-const target = camera.position.clone().add(direction); // Calculate the target point
-
-//controls.target.set(-1.36, 1.47, 1.1);
-controls.target.copy(target);
-
-// Make the camera look at the model
-//camera.lookAt(modelPosition);
-camera.updateProjectionMatrix();
-
-renderer.render(scene, camera);
-
-// Lights
-const pointLight = new THREE.PointLight(0xffffff);
-pointLight.position.set(0, 2, 0);
-pointLight.intensity = 1;
-
-const ambientLight = new THREE.AmbientLight(0xffffff);
-ambientLight.intensity = 5;
-scene.add(pointLight, ambientLight);
-
-// Animation Loop
-const clock = new THREE.Clock();
-
-function animate() {
-  updateCanvasSize();
-  
-  requestAnimationFrame(animate);
-  
-  //controls.update();
-    
-  // Get the time delta since the last frame
-  const delta = clock.getDelta();
-
-  // Update the mixer for animation
-  if (mixer) {
-    mixer.update(delta); // Update based on time delta, here it's 0.01 for simplicity
-  }
-
-  //renderer.render(scene, camera);
-  composer.render(scene, camera);
-}
-
-function updateCanvasSize(){
-  let canvasContainer = document.getElementsByClassName("canvas-container")[0];
-  let width = canvasContainer.clientWidth / 2;
-  let height = 600;
-  
-  renderer.setPixelRatio(window.devicePixelRatio);
-  renderer.setSize(width, height);
-  composer.setPixelRatio(window.devicePixelRatio);
-  composer.setSize(width, height);
-
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-  
-  //console.log("Position: " + camera.position.x + ", " + camera.position.y + ", " + camera.position.z);
-  //console.log("Rotation: " + camera.rotation.x + ", " + camera.rotation.y + ", " + camera.rotation.z);
-  console.log("Target: " + controls.target.x + ", " + controls.target.y + ", " + controls.target.z);
-}
-
-animate();
+})();

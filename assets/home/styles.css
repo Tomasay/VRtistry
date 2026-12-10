@@ -1,0 +1,588 @@
+/* VRtistry home page.
+   Brand: logo lime, the doodle navy, black sticker outlines with a hard offset shadow, Nunito. */
+
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/nunito-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #15161C;      /* outlines and hard shadows, as in the logo */
+  --navy: #111D43;     /* the doodle line colour; headings */
+  --text: #454B61;     /* body copy */
+  --lime: #C1D136;
+  --cyan: #44C5F1;
+  --paper: #FFFFFF;
+  --wash: #F5F4EF;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --wrap: 1120px;
+  --gutter: clamp(20px, 5vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 600 1.0625rem/1.55 "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video, canvas { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ── Type ─────────────────────────────────────────────── */
+
+h2 {
+  max-width: 18ch;
+  color: var(--navy);
+  font-size: clamp(2rem, 1.1rem + 3.4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  max-width: 56ch;
+  margin-top: 20px;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  text-wrap: pretty;
+}
+
+/* Highlighter stroke in logo lime, sitting behind the words. */
+.mark {
+  background: linear-gradient(var(--lime), var(--lime)) 0 86% / 100% 0.34em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── Buttons: a sticker with a hard shadow that it presses into ───── */
+
+.btn {
+  --drop: 4px;   /* how far the hard shadow sits from the face */
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: 900 1.0625rem/1 "Nunito", ui-rounded, system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 140ms var(--ease-out);
+}
+
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* the shadow */
+.btn::before {
+  z-index: -2;
+  background: var(--ink);
+  transform: translate(var(--drop), var(--drop));
+  transition: transform 140ms var(--ease-out);
+}
+
+/* the face */
+.btn::after {
+  z-index: -1;
+  background: var(--lime);
+  border: 3px solid var(--ink);
+}
+
+.btn--paper::after { background: var(--paper); }
+
+.btn--small {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 1rem;
+}
+
+.btn--lg {
+  --drop: 5px;
+  min-height: 68px;
+  padding: 0 38px;
+  font-size: 1.3125rem;
+}
+
+.btn__icon {
+  flex-shrink: 0;
+  width: 1.4em;
+  height: 1.4em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translate(-1px, -1px); }
+  .btn:hover::before { transform: translate(calc(var(--drop) + 1px), calc(var(--drop) + 1px)); }
+}
+
+/* The face travels to the shadow; the shadow counter-moves so it stays put. */
+.btn:active { transform: translate(calc(var(--drop) - 1px), calc(var(--drop) - 1px)); }
+.btn:active::before { transform: translate(1px, 1px); }
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 18px;
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 560px;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--navy);
+  color: #fff;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The footage is the VR view (left 73%) beside a phone. On a screen a little narrower
+     than 16:9, crop the VR view's left edge and keep the phone whole. */
+  object-position: 100% 50%;
+}
+
+/* Too narrow for both: centre on the VR view and let the phone go. */
+@media (max-aspect-ratio: 1/1) {
+  .hero__video { object-position: 36% 50%; }
+}
+
+/* Eased, not linear: no visible band where the darkening starts. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(13, 17, 38, 0.56) 0%,
+    rgba(13, 17, 38, 0.47) 22%,
+    rgba(13, 17, 38, 0.45) 45%,
+    rgba(13, 17, 38, 0.49) 62%,
+    rgba(13, 17, 38, 0.58) 76%,
+    rgba(13, 17, 38, 0.70) 89%,
+    rgba(13, 17, 38, 0.80) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px var(--gutter) 88px;
+  text-align: center;
+}
+
+.hero__mark img {
+  width: min(78vw, 760px);
+  max-height: 40svh;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero .cta {
+  justify-content: center;
+  gap: 18px 22px;
+  margin-top: clamp(30px, 6vh, 56px);
+}
+
+/* Each sentence on its own line where there is room for it. */
+@media (min-width: 720px) {
+  .get h2 span { display: block; }
+}
+
+/* One entrance for the whole block, children a beat apart. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.975); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+.hero__content > * { animation: rise 700ms var(--ease-out) both; }
+.hero__content > :nth-child(2) { animation-delay: 90ms; }
+
+.hero__cue {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  border-radius: 50%;
+  color: #fff;
+  opacity: 0.85;
+  animation: fade 600ms ease 500ms both;
+}
+
+.hero__controls {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  animation: fade 600ms ease 500ms both;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease;
+}
+
+.chip:active { transform: scale(0.94); }
+.chip[aria-pressed="false"] .chip__on,
+.chip[aria-pressed="true"] .chip__off { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover { background: rgba(255, 255, 255, 0.28); }
+  .hero__cue { transition: transform 200ms var(--ease-out), opacity 160ms ease; }
+  .hero__cue:hover { opacity: 1; transform: translateY(3px); }
+}
+
+/* ── Sections ─────────────────────────────────────────── */
+
+.section { padding-block: clamp(72px, 11vw, 136px); }
+.section--wash { background: var(--wash); }
+
+/* A picture as a sticker: ink outline, hard shadow. */
+.frame {
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  background: #CFCBCF;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 38px;
+  margin-top: clamp(44px, 6vw, 72px);
+}
+
+.step h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.step p { margin-top: 10px; }
+
+.num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ── Phones ───────────────────────────────────────────── */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 96px);
+}
+
+.split__media {
+  display: grid;
+  place-items: center;
+}
+
+.phone {
+  width: min(300px, 68vw);
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 38px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 9px 9px 0 var(--ink);
+  transform: rotate(-2.5deg);
+}
+
+.phone svg { fill: currentColor; }
+
+.phone__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 6px 24px 0;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone__bar { padding: 4px 12px 10px; }
+
+.phone__url {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.phone__home {
+  display: grid;
+  place-items: center;
+  height: 24px;
+}
+
+.phone__home::before {
+  content: "";
+  width: 104px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.phone video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 472 / 852;
+  object-fit: cover;
+}
+
+/* ── Extras ───────────────────────────────────────────── */
+
+.extras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 36px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.extras li {
+  padding-top: 20px;
+  border-top: 3px solid var(--ink);
+}
+
+.extras p { margin-top: 8px; }
+
+/* ── Get it ───────────────────────────────────────────── */
+
+.get__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  width: min(440px, 80vw);
+  height: auto;
+  aspect-ratio: 640 / 389;
+  margin-bottom: 28px;
+}
+
+.get h2 { max-width: none; }
+.get .cta {
+  justify-content: center;
+  gap: 18px 22px;
+  margin-top: 40px;
+}
+
+.signup {
+  width: min(100%, 420px);
+  margin-top: 52px;
+}
+
+.signup label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.signup__row {
+  display: flex;
+  gap: 12px;
+}
+
+.signup input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 20px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 1rem/1 "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
+.signup input::placeholder { color: #9A9DAA; }
+.signup__trap { position: absolute; left: -5000px; }
+
+/* ── Footer ───────────────────────────────────────────── */
+
+.footer {
+  padding-block: 28px max(28px, env(safe-area-inset-bottom));
+  background: var(--wash);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-top: 28px;
+  border-top: 2px solid rgba(21, 22, 28, 0.12);
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.footer a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer a { transition: text-decoration-color 160ms ease; }
+  .footer a:hover { text-decoration-color: var(--navy); }
+}
+
+/* ── Smaller screens ──────────────────────────────────── */
+
+@media (max-width: 980px) {
+  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split__media { order: 2; margin-top: 16px; }
+}
+
+@media (max-width: 520px) {
+  .extras { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero .cta { flex-direction: column; align-self: stretch; padding-inline: 12px; }
+  .btn--lg { min-height: 62px; padding: 0 28px; font-size: 1.1875rem; }
+  .hero__content { padding-bottom: 96px; }
+  .frame { box-shadow: 5px 5px 0 var(--ink); }
+}
+
+/* Short landscape phones: keep the buttons clear of the corner controls. */
+@media (max-height: 520px) {
+  .hero__cue { display: none; }
+  .hero__content { padding-block: 24px; }
+}
+
+/* ── Reduced motion: keep the fades, drop the movement ── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero__content > * { animation: fade 300ms ease both; }
+  .btn, .btn::before, .chip, .hero__cue { transition: none; }
+}
