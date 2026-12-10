@@ -204,6 +204,14 @@ h3 {
   .hero__video { object-position: 36% 50%; }
 }
 
+/* Tilt to look around (phones, main.js): the video is laid out at its full width and
+   moved with a transform, so the crop can travel without repainting. */
+.hero__video--pan {
+  inset: 0 auto 0 0;
+  max-width: none;
+  will-change: transform;
+}
+
 /* Eased, not linear: no visible band where the darkening starts. */
 .hero__scrim {
   position: absolute;
@@ -297,6 +305,7 @@ h3 {
   transition: transform 140ms var(--ease-out), background-color 160ms ease;
 }
 
+.chip[hidden] { display: none; }
 .chip:active { transform: scale(0.94); }
 .chip[aria-pressed="false"] .chip__on,
 .chip[aria-pressed="true"] .chip__off { display: none; }
