@@ -1,13 +1,23 @@
-/* The Open Sans @import that used to sit here moved to a <link> in index.html.
-   An @import inside CSS cannot start until style.css itself has downloaded and parsed,
-   which put the webfont two round trips deep in the critical path for no reason. */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700&display=swap');
+
+@font-face {
+  font-family: becca;
+  src: url(Becca.ttf);
+}
+
+/* The whole height chain has to be definite for #unity-container's height:100% to mean
+   the window: without this, html (and so body and #main-container) is 0px tall. */
+html{
+    height: 100%;
+}
 
 body{
     margin: 0;
     max-height: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: #000000;
+    touch-action: none;
+    background-color: black;
     font-family: Helvetica, arial, sans-serif;
     position: relative;
     width: 100%;
@@ -106,19 +116,41 @@ body.Light{
 }
 
 .logo-cont, .title-cont{
-   margin: auto;
-   width: 100%;
-   padding: 10px;
-   padding-top: 50%;
+  margin: auto;
+  width: 100%;
+  padding: 10px;
+    padding-top: 50%;
 }
 .logo-cont{
    width: 75%;
 }
 .title-cont{
    width: 70%;
-   margin-left: 2%;
+    margin-left: 2%;
+}
+
+#nameInput, #codeInput{
+    width: 400px;
+    font-size: 48px;
+    font-family: becca;
 }
 
 #unity-container{
-   position: absolute;
+    position: absolute;
+    /* A definite size, so the canvas's height:100% resolves against the window. Without it
+       the canvas took its height from its backing-store aspect ratio, and every resize of
+       the drawing buffer moved the layout (the Pixel 6 shrink/zoom on keyboard open).
+       Only top is set, never bottom: the keyboard shift moves top without resizing. */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@media only screen and (max-width: 768px) {
+  /* For mobile phones: */
+  #nameInput, #codeInput {
+    width: 75%;
+    font-size: 36px
+  }
 }

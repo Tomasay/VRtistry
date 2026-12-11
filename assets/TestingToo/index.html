@@ -2,7 +2,7 @@
 <html lang="en-us">
    <head>
       <meta charset="utf-8" />
-      <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=0, maximum-scale=1, interactive-widget=overlays-content"/>
+      <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=0, maximum-scale=1, interactive-widget=resizes-content"/>
       <title>VRtistry</title>
        
        <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
@@ -10,42 +10,9 @@
        <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
        <link rel="manifest" href="favicon/site.webmanifest">
 
-      <!--
-        Start the two big downloads now, during HTML parse.
-
-        Without these, nothing touches the build until style.css, wakeLock.js,
-        gpu-recover.js, audio-gate.js, app.js and finally WebGL.loader.js have each been
-        fetched and run in turn - six round trips before the 27 MB that actually matters
-        even begins. The browser can open these connections immediately instead.
-
-        `as="fetch" crossorigin` is what makes the preloaded response match the loader's
-        own fetch() later; without crossorigin the file is downloaded a second time. If you
-        change the compression format in Unity, change these too - a preload pointing at a
-        file the loader never requests is a wasted download, and the console warns about it.
-      -->
-      <link rel="preload" href="Build/WebGL.wasm.br" as="fetch" crossorigin="anonymous">
-      <link rel="preload" href="Build/WebGL.data.br" as="fetch" crossorigin="anonymous">
-      <link rel="preload" href="Build/WebGL.loader.js" as="script">
-      <!--
-        WebGL.framework.js.br is deliberately NOT preloaded. Unity's loader requests it in a
-        way that does not match a fetch preload, so adding one downloaded it twice - verified
-        in DevTools. It is 0.1 MB and arrives while the other two are still streaming, so
-        there is nothing to gain by fixing the match.
-      -->
-
-      <!--
-        The webfont used to be pulled in by an @import at the top of style.css, which meant
-        the browser had to download and parse style.css before it even learned the font
-        existed. Requesting it here in parallel, and warming the two connections it needs,
-        takes that chain out of first paint.
-      -->
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700&display=swap">
-
       <link rel="stylesheet" href="Template/style.css" />
-
-
+       
+      
    </head>
    <body class="Dark">
       <!-- Unity Container -->
@@ -70,6 +37,8 @@
          
       </div>
        
+       <input type="text" id="dummyInput" style="font-size: 16px; position:absolute; bottom:100%;" oninput="fakeInputOnClick()" onfocus="setScreenHeightIOSKeyboardOpen()" onblur="setScreenHeightIOSKeyboardClosed()">
+       
        <!-- KEEP PAGE FOCUS -->
        <script src="NoSleep/wakeLock.js"></script>
 
@@ -83,6 +52,9 @@
 
 
       <!-- Reload once if Safari drops the WebGPU device, so a lost device is not a dead page -->
+      <!-- TEMPORARY: verification harness, inert without &debug=1 -->
+      <script src="Template/gpu-debug.js"></script>
+
       <script src="Template/gpu-recover.js"></script>
 
       <!-- Keep Unity's autoplay retry loop quiet until the player has touched the page -->
@@ -96,6 +68,8 @@
            let canvasInitialHeight, initialInnerHeight;
         
             function setup(){
+                window.overlayKeyboard = false;
+                
                 document.getElementById('unity-canvas').addEventListener('touchend', function(e){
                     e.stopPropagation();
                     e.preventDefault();
@@ -103,11 +77,69 @@
                     // Re-request wake lock on every canvas tap — guarantees it is called
                     // from a genuine user gesture, which iOS Safari requires in practice.
                     window.requestWakeLock();
+
+                    if(window.isPointerDownOnButton){
+                        document.getElementById("dummyInput").focus();
+                    }
                 });
+                
+                if ("virtualKeyboard" in navigator){
+                    navigator.virtualKeyboard.overlaysContent = true;
+                    
+                    navigator.virtualKeyboard.addEventListener("geometrychange", (event) => {
+                        const { x, y, width, height } = event.target.boundingRect;
+                        //console.log("Changing height: " + event.target.boundingRect.height);
+                        if(event.target.boundingRect.height > 50 && !window.overlayKeyboard){
+                            document.getElementById("unity-container").style.top = ('-' + event.target.boundingRect.height + 'px');
+                        }
+                        else{
+                            document.getElementById("unity-container").style.top = '0px';
+                        }
+                        
+                        if(navigator.virtualKeyboard.boundingRect.height != 0){ //Only store the last max keyboard height
+                            window.lastKeyboardHeight = navigator.virtualKeyboard.boundingRect.height;
+                        }
+                        
+                      });
+                }
 
                 canvasInitialHeight = document.getElementById("unity-canvas").height;
                 initialInnerHeight = window.innerHeight;
             }
+           
+           function fakeInputOnClick(){
+               window.unityInstance.SendMessage('KeyboardController', 'UpdateText', document.getElementById("dummyInput").value.toString());
+           }
+           
+           function setScreenHeightIOSKeyboardOpen(){
+               if(iOS() && !window.overlayKeyboard){
+                    //Update canvas height when keyboard opens
+                    //document.getElementById("unity-canvas").height = screen.height;
+                    document.getElementById("unity-container").style.top = '-216pt';
+                }
+           }
+           
+           function setScreenHeightIOSKeyboardClosed(){
+               if(iOS()){
+                    //Revert to original canvas height, god only knows why this number needs to be doubled, but it works
+                    //document.getElementById("unity-canvas").height = canvasInitialHeight * 2;
+                    document.getElementById("unity-container").style.top = '0pt';
+               }
+           }
+           
+          function iOS() {
+              return [
+                'iPad Simulator',
+                'iPhone Simulator',
+                'iPod Simulator',
+                'iPad',
+                'iPhone',
+                'iPod'
+              ].includes(navigator.platform)
+              // iPad on iOS 13 detection
+              || (navigator.userAgent.includes("Mac") && "ontouchend" in document)
+        }
+        
            
        </script>
 
