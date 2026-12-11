@@ -114,22 +114,21 @@ h1 {
 
 .kit-grid--art { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+/* The whole picture, letterboxed in a square tile: logos and every cover-art shape. */
 .kit-swatch {
-  display: grid;
-  place-items: center;
+  position: relative;
   aspect-ratio: 1;
-  padding: 16px;
   background: #CFCBCF;
 }
 
 .kit-swatch img {
-  max-height: 100%;
-  width: auto;
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  max-width: none;
   object-fit: contain;
 }
-
-.kit-swatch--fill { padding: 0; }
-.kit-swatch--fill img { width: 100%; height: 100%; object-fit: cover; }
 
 .kit-grid p {
   margin-top: 12px;
