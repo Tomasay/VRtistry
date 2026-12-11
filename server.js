@@ -18,6 +18,51 @@ var roomsInGameInfo = {};
 
 app.use(compress());
 
+// One address for the whole site, so search engines index https://vrtistry.app and nothing
+// else. www and plain http answer with a permanent redirect to the same path on that origin.
+//
+// Load-bearing details:
+//   - The query string must survive: the headset's join links and cast-view QR code are
+//     https://vrtistry.app/?partyCode=XXXX, and the client reads the code from the URL.
+//   - Socket.IO is left alone. Its polling transport would not follow a redirect.
+//   - Only vrtistry.app hosts are touched, so localhost and the herokuapp.com name behave
+//     exactly as before. Heroku terminates TLS, so the original scheme is x-forwarded-proto.
+const CANONICAL_HOST = 'vrtistry.app';
+
+app.use((req, res, next) => {
+    const host = (req.headers.host || '').toLowerCase().split(':')[0];
+    if (host !== CANONICAL_HOST && host !== 'www.' + CANONICAL_HOST) return next();
+    if (req.path.startsWith('/socket.io')) return next();
+
+    const proto = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+    if (host === CANONICAL_HOST && proto !== 'http') return next();
+
+    res.redirect(301, 'https://' + CANONICAL_HOST + req.originalUrl);
+});
+
+// Test deploys and retired pages stay reachable by URL but out of search results.
+// robots.txt alone would stop crawling without removing anything already indexed.
+const NOINDEX_PREFIXES = ['/Testing/', '/TestingToo/', '/old/', '/home/archive/'];
+
+app.use((req, res, next) => {
+    const path = req.path.endsWith('/') ? req.path : req.path + '/';
+    if (NOINDEX_PREFIXES.some(prefix => path.startsWith(prefix))) {
+        res.set('X-Robots-Tag', 'noindex');
+    }
+    next();
+});
+
+// The marketing pages' media, images and fonts are reused between visits for a day.
+// Not longer: the trailer and screenshots are replaced under the same file names.
+const CACHED_PREFIXES = ['/home/media/', '/home/img/', '/home/fonts/', '/press/img/', '/og/'];
+
+app.use((req, res, next) => {
+    if (CACHED_PREFIXES.some(prefix => req.path.startsWith(prefix))) {
+        res.set('Cache-Control', 'public, max-age=86400');
+    }
+    next();
+});
+
 // Set correct headers for pre-compressed Unity build files so browsers decompress them.
 //
 // Both encodings are handled because the three deploys move independently: TestingToo is

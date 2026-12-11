@@ -3,14 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VRtistry</title>
-<meta name="description" content="VRtistry is a party game for one Meta Quest headset and a room full of phones. One friend paints in VR. Everyone else guesses.">
+<title>VRtistry: a Pictionary-style VR party game for Quest + phones</title>
+<meta name="description" content="A Pictionary-style party game for one Meta Quest and three to eight phones. One friend paints a mannequin in VR while everyone else guesses in their phone's browser. No app.">
+<link rel="canonical" href="https://vrtistry.app/home/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VRtistry">
+<meta property="og:url" content="https://vrtistry.app/home/">
+<meta property="og:title" content="VRtistry: a VR party game for one headset and a room full of phones">
+<meta property="og:description" content="One friend paints in VR. Everyone else guesses on their phones. No app, just a party code.">
+<meta property="og:image" content="https://vrtistry.app/og/vrtistry-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The VRtistry logo: a paintbrush and a doodled blue mannequin">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111D43">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+<link rel="manifest" href="favicon/site.webmanifest">
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vrtistry.app/#studio",
+      "name": "Synthlabs Studios",
+      "url": "https://vrtistry.app/home/",
+      "email": "synthlabsstudios@gmail.com",
+      "logo": "https://vrtistry.app/press/files/vrtistry-icon.png",
+      "sameAs": ["https://discord.gg/nnpZQq4rb5"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vrtistry.app/#website",
+      "name": "VRtistry",
+      "url": "https://vrtistry.app/",
+      "publisher": { "@id": "https://vrtistry.app/#studio" }
+    },
+    {
+      "@type": ["VideoGame", "SoftwareApplication"],
+      "@id": "https://vrtistry.app/#game",
+      "name": "VRtistry",
+      "url": "https://vrtistry.app/home/",
+      "description": "VRtistry is a Pictionary-style party game for Meta Quest. One player poses a 3D mannequin and paints on it in VR while everyone else watches from their own phone's browser and races to guess what it is. No app, no account, just a four-letter party code.",
+      "image": "https://vrtistry.app/og/vrtistry-1200x630.jpg",
+      "genre": ["Party game", "Drawing game"],
+      "gamePlatform": ["Meta Quest 2", "Meta Quest 3", "Meta Quest 3S", "Meta Quest Pro", "Web browser"],
+      "operatingSystem": "Meta Horizon OS",
+      "applicationCategory": "GameApplication",
+      "playMode": "MultiPlayer",
+      "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 4, "maxValue": 9 },
+      "inLanguage": "en",
+      "author": { "@id": "https://vrtistry.app/#studio" },
+      "publisher": { "@id": "https://vrtistry.app/#studio" },
+      "trailer": { "@id": "https://vrtistry.app/trailer/#video" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -20,7 +73,7 @@
 </svg>
 
 <header class="hero">
-  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-label="VRtistry gameplay: an artist paints a mannequin in VR while a phone player guesses">
+  <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-label="VRtistry gameplay: an artist paints a mannequin in VR while a phone player guesses">
     <source src="media/hero.mp4" type="video/mp4">
   </video>
   <div class="hero__scrim" aria-hidden="true"></div>
@@ -28,7 +81,8 @@
   <div class="hero__content">
     <h1 class="hero__mark"><img src="img/wordmark.webp" alt="VRtistry" width="1089" height="389" fetchpriority="high"></h1>
     <div class="cta">
-      <a class="btn btn--lg" href="https://www.meta.com/experiences/9985992971502194/"><svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-meta"/></svg>Get it on Meta Quest</a>
+      <!-- Until the store listing is public it 404s. On release day: href="https://www.meta.com/experiences/9985992971502194/", "Get it on Meta Quest". -->
+      <a class="btn btn--lg" href="#get"><svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-meta"/></svg>Coming to Meta Quest</a>
       <a class="btn btn--lg btn--paper" href="https://vrtistry.app/">Join a game</a>
     </div>
   </div>
@@ -54,7 +108,7 @@
 <section class="section" id="how">
   <div class="wrap">
     <h2>An asymmetric painting <span class="mark">party game</span></h2>
-    <p class="lead">One player puts on a Meta Quest, poses a mannequin and paints on it in 3D. Everyone else watches it take shape on their phones and races to guess what it is.</p>
+    <p class="lead">VRtistry is a Pictionary-style party game for Meta Quest. One player poses a mannequin and paints on it in 3D. Everyone else watches it take shape on their phones and races to guess what it is.</p>
 
     <ol class="steps">
       <li class="step">
@@ -128,17 +182,49 @@
   </div>
 </section>
 
-<section class="section section--wash get" id="get">
+<section class="section section--wash" id="faq">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="faq">
+      <div>
+        <h3>Do my friends need a VR headset?</h3>
+        <p>No. Only the painter wears a Meta Quest. Everyone else plays in their phone's browser at vrtistry.app with the four-letter code from the headset. Nothing to install, no account.</p>
+      </div>
+      <div>
+        <h3>How many people can play?</h3>
+        <p>One in the headset and three to eight on phones, so four to nine people.</p>
+      </div>
+      <div>
+        <h3>Which headsets does it run on?</h3>
+        <p>Meta Quest 2, Quest 3, Quest 3S and Quest Pro, with controllers or with your hands.</p>
+      </div>
+      <div>
+        <h3>Which phones work?</h3>
+        <p>iPhones on iOS 26 or newer with Safari, and Android phones on Android 12 or newer with Chrome.</p>
+      </div>
+      <div>
+        <h3>Is it like Pictionary?</h3>
+        <p>One person draws and everyone races to guess, so yes. But the phones write the prompts, the painting happens on a mannequin you pose in 3D, and faster guesses score more.</p>
+      </div>
+      <div>
+        <h3>When can I play it?</h3>
+        <p>VRtistry is coming to the Meta Horizon Store in Early Access. Sign up below and we'll email you when it's out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section get" id="get">
   <div class="wrap get__inner">
     <canvas class="logo" width="640" height="389" role="img" aria-label="VRtistry logo"></canvas>
     <h2><span>Bring one headset.</span> <span>Everyone else already has a phone.</span></h2>
     <div class="cta">
-      <a class="btn btn--lg" href="https://www.meta.com/experiences/9985992971502194/"><svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-meta"/></svg>Get it on Meta Quest</a>
-      <a class="btn btn--lg btn--paper" href="https://discord.gg/nnpZQq4rb5"><svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
+      <!-- On release day, put the store button back here: <a class="btn btn--lg" href="https://www.meta.com/experiences/9985992971502194/">…Get it on Meta Quest</a> -->
+      <a class="btn btn--lg" href="https://discord.gg/nnpZQq4rb5"><svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
     </div>
 
     <form class="signup" action="https://overdrivegame.us3.list-manage.com/subscribe/post?u=672d9813b1a6fbfc9abdd7633&amp;id=b5eb005baa&amp;f_id=005bc3e5f0" method="post" target="_blank">
-      <label for="signup-email">Or get an email when there's news</label>
+      <label for="signup-email">Get an email when it's out on Meta Quest</label>
       <div class="signup__row">
         <input id="signup-email" type="email" name="EMAIL" placeholder="you@example.com" autocomplete="email" required>
         <button class="btn btn--small btn--paper" type="submit">Sign up</button>
@@ -152,9 +238,11 @@
 
 <footer class="footer">
   <div class="wrap footer__inner">
-    <p>© 2026 Synthlab Studios</p>
+    <p>© 2026 Synthlabs Studios</p>
     <nav aria-label="Footer">
       <a href="https://vrtistry.app/">Join a game</a>
+      <a href="/trailer/">Trailer</a>
+      <a href="/press/">Press kit</a>
       <a href="https://discord.gg/nnpZQq4rb5">Discord</a>
       <a href="https://vrtistry.app/privacy/">Privacy</a>
     </nav>

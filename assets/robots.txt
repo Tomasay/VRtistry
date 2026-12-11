@@ -1,0 +1,9 @@
+# vrtistry.app: the phone client lives at /, the game's page at /home/.
+# Every crawler, search and AI alike, is welcome. Test deploys and retired pages
+# (/Testing/, /TestingToo/, /old/, /home/archive/) are kept out of search results by
+# an X-Robots-Tag: noindex header from server.js, not here: a crawler blocked by
+# robots.txt never sees that header.
+User-agent: *
+Allow: /
+
+Sitemap: https://vrtistry.app/sitemap.xml

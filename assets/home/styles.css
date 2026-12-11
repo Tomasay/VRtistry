@@ -457,6 +457,27 @@ h3 {
 
 .extras p { margin-top: 8px; }
 
+/* ── Good to know ─────────────────────────────────────── */
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 56px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.faq > div {
+  padding-top: 20px;
+  border-top: 3px solid var(--ink);
+}
+
+.faq h3 { font-size: 1.25rem; }
+.faq p { max-width: 52ch; margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
 /* ── Get it ───────────────────────────────────────────── */
 
 .get__inner {

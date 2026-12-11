@@ -4,7 +4,19 @@
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=0, maximum-scale=1, interactive-widget=resizes-content"/>
       <title>VRtistry</title>
-       
+      <!-- This page is the phone client. The game's page for search engines is /home/:
+           keep this one out of results but let crawlers follow the link below to it. -->
+      <meta name="robots" content="noindex, follow">
+      <meta name="description" content="Join a VRtistry party: type the four-letter code from the headset. VRtistry is a Pictionary-style party game for one Meta Quest and a room full of phones.">
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="VRtistry">
+      <meta property="og:title" content="Join my VRtistry party">
+      <meta property="og:description" content="One friend paints in VR. Everyone else guesses on their phones. No app, just a party code.">
+      <meta property="og:image" content="https://vrtistry.app/og/vrtistry-1200x630.jpg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta name="twitter:card" content="summary_large_image">
+
        <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
        <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
        <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
@@ -15,6 +27,7 @@
       
    </head>
    <body class="Dark">
+      <noscript><p><a href="/home/">VRtistry</a> is a Pictionary-style party game for one Meta Quest and a room full of phones. This page is where phones join a game, and it needs JavaScript.</p></noscript>
       <!-- Unity Container -->
       <div id="main-container" class="fill-window">
 
