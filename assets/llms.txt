@@ -1,0 +1,25 @@
+# VRtistry
+
+> VRtistry is a Pictionary-style party game for one Meta Quest headset and a room full of phones, by SynthLabs Studios. One player poses a 3D mannequin and paints on it in VR while everyone else watches every stroke on their own phone and races to guess what it is. Phones play in the browser at vrtistry.app with a four-letter party code from the headset: no app, no account.
+
+- Players: one in the headset and three to eight on phones, so four to nine people.
+- Headsets: Meta Quest 2, Quest 3, Quest 3S and Quest Pro, with controllers or hand tracking.
+- Phones: iPhone on iOS 26 or newer with Safari; Android 12 or newer with Chrome.
+- How a round goes: every phone types an answer to a prompt, the artist picks one, poses the mannequin and paints it without saying it, and the phones guess. Faster guesses score more.
+- Options: two to seven rounds, 45 seconds to two minutes per round, letter hints on or off. Some prompts are about someone in the room, who sits that round out.
+- Casting the headset to a TV shows a spectator view that never reveals the answer.
+- Each game ends on a podium and a gallery of the night's paintings to save and share.
+- Availability: coming to the Meta Horizon Store in Early Access. There is no release date or price yet.
+
+## Pages
+
+- [VRtistry home page](https://vrtistry.app/home/): what the game is, how it plays, FAQ and email sign-up
+- [Gameplay video](https://vrtistry.app/trailer/): a full round, VR view beside a phone player's screen
+- [Press kit](https://vrtistry.app/press/): fact sheet, description, screenshots, logos and press contact
+- [Privacy policy](https://vrtistry.app/privacy/): what the game collects and who sees it
+
+## Optional
+
+- [Join a game](https://vrtistry.app/): the phone client itself, where players type the party code. It needs a host headset running a game, so there is nothing to read there.
+- [Discord](https://discord.gg/nnpZQq4rb5): the community server
+- Contact: synthlabsstudios@gmail.com

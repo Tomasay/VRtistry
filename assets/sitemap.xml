@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vrtistry.app/home/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://vrtistry.app/trailer/</loc><lastmod>2026-12-11</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://vrtistry.app/home/</loc><lastmod>2026-12-13</lastmod></url>
+  <url>
+    <loc>https://vrtistry.app/trailer/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vrtistry.app/home/media/hero-poster.jpg</video:thumbnail_loc>
+      <video:title>VRtistry gameplay video</video:title>
+      <video:description>A round of VRtistry, the Pictionary-style VR party game: the artist paints a mannequin in a Meta Quest while friends guess from their phones.</video:description>
+      <video:content_loc>https://vrtistry.app/home/media/hero.mp4</video:content_loc>
+      <video:duration>97</video:duration>
+      <video:publication_date>2026-12-10T00:00:00-08:00</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://vrtistry.app/press/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://vrtistry.app/privacy/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

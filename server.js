@@ -35,6 +35,12 @@ app.use((req, res, next) => {
     if (req.path.startsWith('/socket.io')) return next();
 
     const proto = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+
+    // HSTS: once a browser has seen the site over https it never tries plain http again, so a
+    // typed "vrtistry.app" skips the redirect hop. Browsers ignore this header over http.
+    // No includeSubDomains: nothing has checked every other name under vrtistry.app serves https.
+    if (proto !== 'http') res.set('Strict-Transport-Security', 'max-age=31536000');
+
     if (host === CANONICAL_HOST && proto !== 'http') return next();
 
     res.redirect(301, 'https://' + CANONICAL_HOST + req.originalUrl);
@@ -109,6 +115,15 @@ app.use((req, res, next) => {
 });
 
 app.use(express.static('assets'));
+
+// Anything static didn't find gets a branded page pointing at the game, with a real 404 status
+// so search engines drop the URL. A missing build file may already carry the Content-Encoding
+// and Content-Type set above, which would garble the page, so those are cleared first.
+app.use((req, res) => {
+    res.removeHeader('Content-Encoding');
+    res.removeHeader('Content-Type');
+    res.status(404).sendFile('404.html', { root: __dirname + '/assets' });
+});
 
 var server = app.listen(PORT, function(){
     console.log(`Listening on ${PORT}`);
