@@ -2,7 +2,7 @@
 
 > VRtistry is a Pictionary-style party game for one Meta Quest headset and a room full of phones, by SynthLabs Studios. One player poses a 3D mannequin and paints on it in VR while everyone else watches every stroke on their own phone and races to guess what it is. Phones play in the browser at vrtistry.app with a four-letter party code from the headset: no app, no account.
 
-- Players: one in the headset and three to eight on phones, so four to nine people.
+- Players: one in the headset and two to eight on phones, so three to nine people.
 - Headsets: Meta Quest 2, Quest 3, Quest 3S and Quest Pro, with controllers or hand tracking.
 - Phones: iPhone on iOS 26 or newer with Safari; Android 12 or newer with Chrome.
 - How a round goes: every phone types an answer to a prompt, the artist picks one, poses the mannequin and paints it without saying it, and the phones guess. Faster guesses score more.
